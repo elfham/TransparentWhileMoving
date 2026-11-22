@@ -1,0 +1,59 @@
+using static TransparentMoving.NativeMethods;
+
+namespace TransparentMoving;
+
+/// <summary>ウィンドウを一時的に半透明にし、元の状態を覚えておいて戻す。</summary>
+public sealed class TransparencyManager
+{
+    private sealed record SavedState(IntPtr ExStyle, bool WasLayered, uint Key, byte Alpha, uint Flags);
+
+    private readonly Dictionary<IntPtr, SavedState> _saved = [];
+
+    public bool IsTransparent(IntPtr hwnd) => _saved.ContainsKey(hwnd);
+
+    public void Begin(IntPtr hwnd, int opacityPercent)
+    {
+        if (!IsWindow(hwnd)) return;
+
+        if (!_saved.ContainsKey(hwnd))
+        {
+            var exStyle = GetWindowLongPtr(hwnd, GWL_EXSTYLE);
+            var wasLayered = (exStyle.ToInt64() & WS_EX_LAYERED) != 0;
+            uint key = 0, flags = 0;
+            byte alpha = 255;
+            // UpdateLayeredWindow で描画するウィンドウは属性を取得できない。触ると表示が壊れるので対象外。
+            if (wasLayered && !GetLayeredWindowAttributes(hwnd, out key, out alpha, out flags)) return;
+
+            _saved[hwnd] = new SavedState(exStyle, wasLayered, key, alpha, flags);
+            if (!wasLayered)
+                SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(exStyle.ToInt64() | WS_EX_LAYERED));
+        }
+
+        var state = _saved[hwnd];
+        SetLayeredWindowAttributes(hwnd, state.Key, ToAlpha(opacityPercent), state.Flags | LWA_ALPHA);
+    }
+
+    public void End(IntPtr hwnd)
+    {
+        if (!_saved.Remove(hwnd, out var state)) return;
+        if (!IsWindow(hwnd)) return;
+
+        if (state.WasLayered)
+        {
+            SetLayeredWindowAttributes(hwnd, state.Key, state.Alpha, state.Flags);
+        }
+        else
+        {
+            SetLayeredWindowAttributes(hwnd, 0, 255, LWA_ALPHA);
+            SetWindowLongPtr(hwnd, GWL_EXSTYLE, state.ExStyle);
+        }
+    }
+
+    public void RestoreAll()
+    {
+        foreach (var hwnd in _saved.Keys.ToList()) End(hwnd);
+    }
+
+    private static byte ToAlpha(int opacityPercent) =>
+        (byte)Math.Round(Math.Clamp(opacityPercent, 0, 100) * 255 / 100.0);
+}
