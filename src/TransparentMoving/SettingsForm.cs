@@ -20,6 +20,9 @@ public sealed class SettingsForm : Form
         MaximizeBox = false;
         MinimizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
+        // サイズ (スライダー幅 320 など) は 96 DPI 基準で書いている。基準を明示しないと
+        // 現在の DPI が基準になり、高 DPI でも拡大されない。
+        AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
         AutoSize = true;
         AutoSizeMode = AutoSizeMode.GrowAndShrink;

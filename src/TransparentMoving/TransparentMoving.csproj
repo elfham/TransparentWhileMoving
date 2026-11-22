@@ -10,6 +10,8 @@
 
   <PropertyGroup>
     <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- モニターごとの DPI に追従し、DPI の違う 2 枚目のモニターでもぼやけないようにする -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
 
   <ItemGroup>
