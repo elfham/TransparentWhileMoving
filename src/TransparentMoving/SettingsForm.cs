@@ -15,6 +15,7 @@ public sealed class SettingsForm : Form
         _current = current.Normalize();
 
         Text = "TransparentMoving の設定";
+        Icon = AppIcon.Load(SystemInformation.SmallIconSize);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
@@ -79,7 +80,11 @@ public sealed class SettingsForm : Form
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) _previewReset.Dispose();
+        if (disposing)
+        {
+            _previewReset.Dispose();
+            Icon?.Dispose(); // Form は自分の Icon を破棄しない (開くたびに読み込むため)
+        }
         base.Dispose(disposing);
     }
 }

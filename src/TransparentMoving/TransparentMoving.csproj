@@ -8,6 +8,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="app.ico" LogicalName="TransparentMoving.app.ico" />
+  </ItemGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="TransparentMoving.Tests" />
   </ItemGroup>

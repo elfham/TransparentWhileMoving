@@ -29,7 +29,7 @@ public sealed class TrayApplicationContext : ApplicationContext
 
         _icon = new NotifyIcon
         {
-            Icon = SystemIcons.Application,
+            Icon = AppIcon.Load(SystemInformation.SmallIconSize),
             Text = "TransparentMoving",
             ContextMenuStrip = menu,
             Visible = true,
@@ -96,6 +96,7 @@ public sealed class TrayApplicationContext : ApplicationContext
         _transparency.RestoreAll();
         _hook.Dispose();
         _icon.Visible = false;
+        _icon.Icon?.Dispose(); // NotifyIcon は自分の Icon を破棄しない
         _icon.Dispose();
         base.ExitThreadCore();
     }
