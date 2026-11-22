@@ -15,6 +15,9 @@ public sealed class TransparencyManager
     {
         if (!IsWindow(hwnd)) return;
 
+        // マウスでの移動・リサイズは同時に 1 つだけ。終了通知が来なかった他のウィンドウは戻しておく。
+        foreach (var other in _saved.Keys.Where(k => k != hwnd).ToList()) End(other);
+
         if (!_saved.ContainsKey(hwnd))
         {
             var exStyle = GetWindowLongPtr(hwnd, GWL_EXSTYLE);
@@ -45,7 +48,10 @@ public sealed class TransparencyManager
         else
         {
             SetLayeredWindowAttributes(hwnd, 0, 255, LWA_ALPHA);
-            SetWindowLongPtr(hwnd, GWL_EXSTYLE, state.ExStyle);
+            // ドラッグ中にアプリが変えた他のビットは残し、付けた WS_EX_LAYERED だけ外す
+            var current = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
+            SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(current & ~WS_EX_LAYERED));
+            RedrawWindow(hwnd, IntPtr.Zero, IntPtr.Zero, RDW_ERASE | RDW_INVALIDATE | RDW_FRAME | RDW_ALLCHILDREN);
         }
     }
 

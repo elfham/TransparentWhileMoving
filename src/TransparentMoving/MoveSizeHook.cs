@@ -24,12 +24,20 @@ public sealed class MoveSizeHook : IDisposable
             throw new InvalidOperationException("ウィンドウ移動の監視を開始できませんでした。");
     }
 
-    private void OnWinEvent(IntPtr hWinEventHook, uint eventType, IntPtr hwnd,
+    internal void OnWinEvent(IntPtr hWinEventHook, uint eventType, IntPtr hwnd,
         int idObject, int idChild, uint idEventThread, uint dwmsEventTime)
     {
         if (idObject != OBJID_WINDOW || hwnd == IntPtr.Zero) return;
-        if (eventType == EVENT_SYSTEM_MOVESIZESTART) Started?.Invoke(hwnd);
-        else if (eventType == EVENT_SYSTEM_MOVESIZEEND) Ended?.Invoke(hwnd);
+        try
+        {
+            if (eventType == EVENT_SYSTEM_MOVESIZESTART) Started?.Invoke(hwnd);
+            else if (eventType == EVENT_SYSTEM_MOVESIZEEND) Ended?.Invoke(hwnd);
+        }
+        catch (Exception ex)
+        {
+            // ネイティブから呼ばれるため、例外を外に出すとプロセスが即終了する
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
     }
 
     public void Dispose()

@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using static TransparentMoving.NativeMethods;
 
 namespace TransparentMoving.Tests;
@@ -104,18 +105,57 @@ public sealed class TransparencyManagerTests : IDisposable
     }
 
     [Fact]
-    public void RestoreAll_RestoresEveryTrackedWindow()
+    public void RestoreAll_RestoresTrackedWindow()
     {
+        var a = NewWindow();
+        var originalA = ExStyle(a);
+        _manager.Begin(a, 50);
+        _manager.RestoreAll();
+        Assert.Equal(originalA, ExStyle(a));
+        Assert.False(_manager.IsTransparent(a));
+    }
+
+    [Fact]
+    public void Begin_OtherWindow_RestoresPreviouslyTracked()
+    {
+        // 終了通知が来なかったウィンドウ a が半透明のまま残らない (マウス操作は同時に 1 つだけ)
         var a = NewWindow();
         var b = NewWindow();
         var originalA = ExStyle(a);
-        var originalB = ExStyle(b);
         _manager.Begin(a, 50);
         _manager.Begin(b, 50);
-        _manager.RestoreAll();
         Assert.Equal(originalA, ExStyle(a));
-        Assert.Equal(originalB, ExStyle(b));
         Assert.False(_manager.IsTransparent(a));
-        Assert.False(_manager.IsTransparent(b));
+        Assert.True(_manager.IsTransparent(b));
     }
+
+    [Fact]
+    public void End_PreservesStyleBitsChangedDuringDrag()
+    {
+        const long WS_EX_TOOLWINDOW = 0x80;
+        var hwnd = NewWindow();
+        _manager.Begin(hwnd, 50);
+        SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(ExStyle(hwnd) | WS_EX_TOOLWINDOW));
+        _manager.End(hwnd);
+        Assert.True((ExStyle(hwnd) & WS_EX_TOOLWINDOW) != 0);
+        Assert.True((ExStyle(hwnd) & WS_EX_LAYERED) == 0);
+    }
+
+    [Fact]
+    public void End_InvalidatesWindowForRepaint()
+    {
+        var form = new Form { ShowInTaskbar = false, StartPosition = FormStartPosition.Manual, Location = new Point(-2000, -2000) };
+        _forms.Add(form);
+        form.Show();
+        var hwnd = form.Handle;
+        _manager.Begin(hwnd, 50);
+        form.Update(); // 保留中の再描画を済ませる
+        Assert.False(GetUpdateRect(hwnd, IntPtr.Zero, false));
+        _manager.End(hwnd);
+        Assert.True(GetUpdateRect(hwnd, IntPtr.Zero, false));
+    }
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetUpdateRect(IntPtr hWnd, IntPtr lpRect, [MarshalAs(UnmanagedType.Bool)] bool bErase);
 }
