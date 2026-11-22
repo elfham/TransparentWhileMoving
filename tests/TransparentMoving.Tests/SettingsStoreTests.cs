@@ -34,6 +34,15 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Theory]
+    [InlineData("")]
+    [InlineData("null")]
+    public void Load_EmptyOrNullJson_ReturnsDefaults(string content)
+    {
+        File.WriteAllText(FilePath, content);
+        Assert.Equal(new AppSettings(), new SettingsStore(FilePath).Load());
+    }
+
+    [Theory]
     [InlineData(5, 20)]
     [InlineData(150, 90)]
     public void Load_OutOfRange_Clamps(int stored, int expected)
