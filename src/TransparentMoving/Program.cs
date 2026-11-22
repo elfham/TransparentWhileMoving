@@ -18,6 +18,19 @@ static class Program
         }
 
         ApplicationConfiguration.Initialize();
-        Application.Run(new TrayApplicationContext());
+        // UI スレッドの例外を標準のエラーダイアログではなく自前で受け取る (コントロール作成前に設定が必要)
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+
+        var context = new TrayApplicationContext();
+        var recovery = new CrashRecovery(context.RestoreWindows, ShowCrash, Application.Exit);
+        Application.ThreadException += recovery.OnThreadException;
+        AppDomain.CurrentDomain.UnhandledException += recovery.OnUnhandledException;
+
+        Application.Run(context);
     }
+
+    private static void ShowCrash(Exception ex) =>
+        MessageBox.Show(
+            $"予期しないエラーが発生したため、TransparentMoving を終了します。\n透過中のウィンドウは元に戻しました。\n\n{ex.Message}",
+            "TransparentMoving", MessageBoxButtons.OK, MessageBoxIcon.Error);
 }

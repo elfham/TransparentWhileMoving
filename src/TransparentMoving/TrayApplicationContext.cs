@@ -91,6 +91,9 @@ public sealed class TrayApplicationContext : ApplicationContext
     private static void ShowError(string message, Exception ex) =>
         MessageBox.Show($"{message}\n\n{ex.Message}", "TransparentMoving", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
+    /// <summary>透過中のウィンドウをすべて元に戻す (異常終了時の後始末用)。</summary>
+    public void RestoreWindows() => _transparency.RestoreAll();
+
     protected override void ExitThreadCore()
     {
         _transparency.RestoreAll();
