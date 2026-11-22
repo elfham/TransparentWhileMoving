@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TransparentMoving/TransparentMoving.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TransparentMoving.Tests/TransparentMoving.Tests.csproj" />
+  </Folder>
+</Solution>
