@@ -155,6 +155,41 @@ public sealed class TransparencyManagerTests : IDisposable
         Assert.True(GetUpdateRect(hwnd, IntPtr.Zero, false));
     }
 
+    [Fact]
+    public void Begin_EndArrivingDuringStyleChange_LeavesWindowOpaque()
+    {
+        // スタイル変更の応答待ちの間に終了通知が届き、End が割り込むケース (ごく短いクリック)
+        var form = new StyleChangingForm();
+        _forms.Add(form);
+        var hwnd = form.Handle;
+        var original = ExStyle(hwnd);
+        form.OnStyleChanging = () => _manager.End(hwnd);
+
+        _manager.Begin(hwnd, 50);
+
+        Assert.False(_manager.IsTransparent(hwnd));
+        Assert.Equal(original, ExStyle(hwnd));
+    }
+
+    /// <summary>WM_STYLECHANGING を受けたときに 1 回だけ処理を差し込めるフォーム。</summary>
+    private sealed class StyleChangingForm : Form
+    {
+        private const int WM_STYLECHANGING = 0x007C;
+        public Action? OnStyleChanging;
+
+        public StyleChangingForm() => ShowInTaskbar = false;
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WM_STYLECHANGING && OnStyleChanging is { } action)
+            {
+                OnStyleChanging = null;
+                action();
+            }
+            base.WndProc(ref m);
+        }
+    }
+
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool GetUpdateRect(IntPtr hWnd, IntPtr lpRect, [MarshalAs(UnmanagedType.Bool)] bool bErase);

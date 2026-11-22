@@ -18,7 +18,7 @@ public sealed class TransparencyManager
         // マウスでの移動・リサイズは同時に 1 つだけ。終了通知が来なかった他のウィンドウは戻しておく。
         foreach (var other in _saved.Keys.Where(k => k != hwnd).ToList()) End(other);
 
-        if (!_saved.ContainsKey(hwnd))
+        if (!_saved.TryGetValue(hwnd, out var state))
         {
             var exStyle = GetWindowLongPtr(hwnd, GWL_EXSTYLE);
             var wasLayered = (exStyle.ToInt64() & WS_EX_LAYERED) != 0;
@@ -27,18 +27,31 @@ public sealed class TransparencyManager
             // UpdateLayeredWindow で描画するウィンドウは属性を取得できない。触ると表示が壊れるので対象外。
             if (wasLayered && !GetLayeredWindowAttributes(hwnd, out key, out alpha, out flags)) return;
 
-            _saved[hwnd] = new SavedState(exStyle, wasLayered, key, alpha, flags);
+            state = new SavedState(exStyle, wasLayered, key, alpha, flags);
+            _saved[hwnd] = state;
             if (!wasLayered)
                 SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(exStyle.ToInt64() | WS_EX_LAYERED));
         }
 
-        var state = _saved[hwnd];
+        // SetWindowLongPtr の応答待ちの間に終了通知が届くと End が割り込み、まだ付いていない
+        // WS_EX_LAYERED を戻した後でこちらが付けてしまう。記録が消えていたら改めて元に戻す。
+        if (!_saved.ContainsKey(hwnd))
+        {
+            Restore(hwnd, state);
+            return;
+        }
+
         SetLayeredWindowAttributes(hwnd, state.Key, ToAlpha(opacityPercent), state.Flags | LWA_ALPHA);
     }
 
     public void End(IntPtr hwnd)
     {
         if (!_saved.Remove(hwnd, out var state)) return;
+        Restore(hwnd, state);
+    }
+
+    private static void Restore(IntPtr hwnd, SavedState state)
+    {
         if (!IsWindow(hwnd)) return;
 
         if (state.WasLayered)
