@@ -52,6 +52,42 @@ public sealed class SettingsStoreTests : IDisposable
     }
 
     [Fact]
+    public void Load_MissingFile_OthersDisabledByDefault()
+    {
+        var s = new SettingsStore(FilePath).Load();
+        Assert.False(s.OthersEnabled);
+        Assert.Equal(50, s.OthersOpacityPercent);
+    }
+
+    [Fact]
+    public void Load_FileFromOlderVersion_UsesDefaultsForOthers()
+    {
+        File.WriteAllText(FilePath, """{"OpacityPercent":70,"Enabled":true}""");
+        var s = new SettingsStore(FilePath).Load();
+        Assert.Equal(70, s.OpacityPercent);
+        Assert.False(s.OthersEnabled);
+        Assert.Equal(50, s.OthersOpacityPercent);
+    }
+
+    [Fact]
+    public void SaveThenLoad_RoundTripsOthers()
+    {
+        var store = new SettingsStore(FilePath);
+        var settings = new AppSettings(70, true, OthersEnabled: true, OthersOpacityPercent: 30);
+        store.Save(settings);
+        Assert.Equal(settings, store.Load());
+    }
+
+    [Theory]
+    [InlineData(5, 20)]
+    [InlineData(150, 90)]
+    public void Load_OthersOutOfRange_Clamps(int stored, int expected)
+    {
+        File.WriteAllText(FilePath, $$"""{"OthersOpacityPercent":{{stored}}}""");
+        Assert.Equal(expected, new SettingsStore(FilePath).Load().OthersOpacityPercent);
+    }
+
+    [Fact]
     public void Save_CreatesDirectory()
     {
         var path = Path.Combine(_dir, "sub", "settings.json");

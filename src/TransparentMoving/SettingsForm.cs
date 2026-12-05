@@ -5,10 +5,18 @@ public sealed class SettingsForm : Form
 {
     private readonly TrackBar _slider;
     private readonly Label _valueLabel;
+    private readonly CheckBox _othersCheck;
+    private readonly TrackBar _othersSlider;
+    private readonly Label _othersValueLabel;
     private readonly System.Windows.Forms.Timer _previewReset = new() { Interval = 1000 };
     private readonly AppSettings _current;
 
-    public AppSettings Result => _current with { OpacityPercent = _slider.Value };
+    public AppSettings Result => _current with
+    {
+        OpacityPercent = _slider.Value,
+        OthersEnabled = _othersCheck.Checked,
+        OthersOpacityPercent = _othersSlider.Value,
+    };
 
     public SettingsForm(AppSettings current)
     {
@@ -29,23 +37,19 @@ public sealed class SettingsForm : Form
         Padding = new Padding(12);
 
         _valueLabel = new Label { AutoSize = true, Margin = new Padding(3, 3, 3, 6) };
-        _slider = new TrackBar
+        _slider = NewSlider(_current.OpacityPercent);
+        var hint = NewHint("移動・リサイズ中のウィンドウの不透明度です。\nスライダーを動かすと、この画面で見え方を確認できます。");
+
+        _othersCheck = new CheckBox
         {
-            Minimum = AppSettings.MinOpacity,
-            Maximum = AppSettings.MaxOpacity,
-            TickFrequency = 10,
-            SmallChange = 5,
-            LargeChange = 10,
-            Value = _current.OpacityPercent,
-            Width = 320,
-        };
-        var hint = new Label
-        {
+            Text = "移動・リサイズ中は他のウィンドウも透過する",
             AutoSize = true,
-            Text = "移動・リサイズ中のウィンドウの不透明度です。\nスライダーを動かすと、この画面で見え方を確認できます。",
-            ForeColor = SystemColors.GrayText,
-            Margin = new Padding(3, 0, 3, 12),
+            Checked = _current.OthersEnabled,
+            Margin = new Padding(3, 3, 3, 6),
         };
+        _othersValueLabel = new Label { AutoSize = true, Margin = new Padding(3, 3, 3, 6) };
+        _othersSlider = NewSlider(_current.OthersOpacityPercent);
+        var othersHint = NewHint("移動・リサイズしていない、画面上の他のウィンドウの不透明度です。");
 
         var ok = new Button { Text = "OK", DialogResult = DialogResult.OK, AutoSize = true };
         var cancel = new Button { Text = "キャンセル", DialogResult = DialogResult.Cancel, AutoSize = true };
@@ -63,22 +67,63 @@ public sealed class SettingsForm : Form
         layout.Controls.Add(_valueLabel);
         layout.Controls.Add(_slider);
         layout.Controls.Add(hint);
+        layout.Controls.Add(_othersCheck);
+        layout.Controls.Add(_othersValueLabel);
+        layout.Controls.Add(_othersSlider);
+        layout.Controls.Add(othersHint);
         layout.Controls.Add(buttons);
         Controls.Add(layout);
 
-        _slider.ValueChanged += (_, _) => { UpdateLabel(); Preview(); };
-        _slider.MouseDown += (_, _) => _previewReset.Stop();
-        _slider.MouseUp += (_, _) => _previewReset.Start();
+        HookPreview(_slider);
+        HookPreview(_othersSlider);
+        _othersCheck.CheckedChanged += (_, _) => UpdateOthersEnabled();
         _previewReset.Tick += (_, _) => { _previewReset.Stop(); Opacity = 1.0; };
-        UpdateLabel();
+        UpdateLabels();
+        UpdateOthersEnabled();
     }
 
-    private void UpdateLabel() => _valueLabel.Text = $"不透明度: {_slider.Value}%";
-
-    private void Preview()
+    private static TrackBar NewSlider(int value) => new()
     {
-        Opacity = _slider.Value / 100.0;
-        if (!_slider.Capture) { _previewReset.Stop(); _previewReset.Start(); }
+        Minimum = AppSettings.MinOpacity,
+        Maximum = AppSettings.MaxOpacity,
+        TickFrequency = 10,
+        SmallChange = 5,
+        LargeChange = 10,
+        Value = value,
+        Width = 320,
+    };
+
+    private static Label NewHint(string text) => new()
+    {
+        AutoSize = true,
+        Text = text,
+        ForeColor = SystemColors.GrayText,
+        Margin = new Padding(3, 0, 3, 12),
+    };
+
+    private void HookPreview(TrackBar slider)
+    {
+        slider.ValueChanged += (_, _) => { UpdateLabels(); Preview(slider); };
+        slider.MouseDown += (_, _) => _previewReset.Stop();
+        slider.MouseUp += (_, _) => _previewReset.Start();
+    }
+
+    private void UpdateLabels()
+    {
+        _valueLabel.Text = $"不透明度: {_slider.Value}%";
+        _othersValueLabel.Text = $"他のウィンドウの不透明度: {_othersSlider.Value}%";
+    }
+
+    private void UpdateOthersEnabled()
+    {
+        _othersSlider.Enabled = _othersCheck.Checked;
+        _othersValueLabel.Enabled = _othersCheck.Checked;
+    }
+
+    private void Preview(TrackBar slider)
+    {
+        Opacity = slider.Value / 100.0;
+        if (!slider.Capture) { _previewReset.Stop(); _previewReset.Start(); }
     }
 
     protected override void Dispose(bool disposing)

@@ -6,6 +6,7 @@ internal static class NativeMethods
 {
     public const int GWL_EXSTYLE = -20;
     public const long WS_EX_LAYERED = 0x00080000;
+    public const long WS_EX_TOOLWINDOW = 0x00000080;
     public const uint LWA_COLORKEY = 0x1;
     public const uint LWA_ALPHA = 0x2;
 
@@ -68,4 +69,36 @@ internal static class NativeMethods
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool UnhookWinEvent(IntPtr hWinEventHook);
+
+    public delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool IsWindowVisible(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool IsIconic(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+
+    [DllImport("user32.dll", EntryPoint = "GetClassNameW", CharSet = CharSet.Unicode)]
+    private static extern int GetClassNameNative(IntPtr hWnd, char[] lpClassName, int nMaxCount);
+
+    public static string GetClassName(IntPtr hWnd)
+    {
+        var buffer = new char[256];
+        var length = GetClassNameNative(hWnd, buffer, buffer.Length);
+        return new string(buffer, 0, Math.Max(length, 0));
+    }
+
+    public const int DWMWA_CLOAKED = 14;
+
+    [DllImport("dwmapi.dll")]
+    public static extern int DwmGetWindowAttribute(IntPtr hwnd, int dwAttribute, out int pvAttribute, int cbAttribute);
 }

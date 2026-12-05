@@ -36,8 +36,17 @@ public sealed class TrayApplicationContext : ApplicationContext
         };
         _icon.DoubleClick += (_, _) => ShowSettings();
 
-        _hook.Started += hwnd => { if (_settings.Enabled) _transparency.Begin(hwnd, _settings.OpacityPercent); };
+        _hook.Started += OnMoveSizeStarted;
         _hook.Ended += hwnd => _transparency.End(hwnd);
+    }
+
+    private void OnMoveSizeStarted(IntPtr hwnd)
+    {
+        if (!_settings.Enabled) return;
+        IReadOnlyCollection<IntPtr> others = _settings.OthersEnabled
+            ? OtherWindows.Find(hwnd, (uint)Environment.ProcessId)
+            : [];
+        _transparency.Begin(hwnd, _settings.OpacityPercent, others, _settings.OthersOpacityPercent);
     }
 
     private void ToggleEnabled()
@@ -70,7 +79,15 @@ public sealed class TrayApplicationContext : ApplicationContext
         using (_settingsForm = new SettingsForm(_settings))
         {
             if (_settingsForm.ShowDialog() == DialogResult.OK)
-                UpdateSettings(_settings with { OpacityPercent = _settingsForm.Result.OpacityPercent });
+            {
+                var result = _settingsForm.Result;
+                UpdateSettings(_settings with
+                {
+                    OpacityPercent = result.OpacityPercent,
+                    OthersEnabled = result.OthersEnabled,
+                    OthersOpacityPercent = result.OthersOpacityPercent,
+                });
+            }
         }
         _settingsForm = null;
     }

@@ -130,6 +130,115 @@ public sealed class TransparencyManagerTests : IDisposable
     }
 
     [Fact]
+    public void Begin_WithOthers_AppliesSeparateOpacity()
+    {
+        var target = NewWindow();
+        var a = NewWindow();
+        var b = NewWindow();
+        _manager.Begin(target, 50, [a, b], 30);
+        Assert.Equal(128, Alpha(target));
+        Assert.Equal(76, Alpha(a)); // 76.5 は偶数丸め
+        Assert.Equal(76, Alpha(b));
+        Assert.True(_manager.IsTransparent(a));
+        Assert.True(_manager.IsTransparent(b));
+    }
+
+    [Fact]
+    public void Begin_OthersContainTarget_TargetKeepsItsOwnOpacity()
+    {
+        var target = NewWindow();
+        _manager.Begin(target, 50, [target], 30);
+        Assert.Equal(128, Alpha(target));
+    }
+
+    [Fact]
+    public void End_Target_RestoresOthersToo()
+    {
+        var target = NewWindow();
+        var a = NewWindow();
+        var originalA = ExStyle(a);
+        _manager.Begin(target, 50, [a], 30);
+        _manager.End(target);
+        Assert.Equal(originalA, ExStyle(a));
+        Assert.False(_manager.IsTransparent(a));
+        Assert.False(_manager.IsTransparent(target));
+    }
+
+    [Fact]
+    public void End_OtherWindow_DoesNotEndTheMove()
+    {
+        // 終了通知は移動対象のものだけが意味を持つ
+        var target = NewWindow();
+        var a = NewWindow();
+        _manager.Begin(target, 50, [a], 30);
+        _manager.End(a);
+        Assert.True(_manager.IsTransparent(target));
+        Assert.True(_manager.IsTransparent(a));
+    }
+
+    [Fact]
+    public void Begin_NewTarget_RestoresPreviousOthers()
+    {
+        var first = NewWindow();
+        var a = NewWindow();
+        var second = NewWindow();
+        var originalA = ExStyle(a);
+        _manager.Begin(first, 50, [a], 30);
+        _manager.Begin(second, 50);
+        Assert.Equal(originalA, ExStyle(a));
+        Assert.False(_manager.IsTransparent(a));
+        Assert.False(_manager.IsTransparent(first));
+        Assert.True(_manager.IsTransparent(second));
+    }
+
+    [Fact]
+    public void Begin_NewTargetThatWasAnOther_GetsTargetOpacity()
+    {
+        var first = NewWindow();
+        var a = NewWindow();
+        var originalA = ExStyle(a);
+        _manager.Begin(first, 50, [a], 30);
+        _manager.Begin(a, 60, [first], 30);
+        Assert.Equal(153, Alpha(a));
+        _manager.End(a);
+        Assert.Equal(originalA, ExStyle(a));
+    }
+
+    [Fact]
+    public void Begin_EndArrivingWhileApplyingOthers_LeavesAllOpaque()
+    {
+        // 他のウィンドウに透過を付けている途中で終了通知が割り込むケース
+        var target = NewWindow();
+        var form = new StyleChangingForm();
+        _forms.Add(form);
+        var a = form.Handle;
+        var later = NewWindow();
+        var originalA = ExStyle(a);
+        var originalLater = ExStyle(later);
+        form.OnStyleChanging = () => _manager.End(target);
+
+        _manager.Begin(target, 50, [a, later], 30);
+
+        Assert.False(_manager.IsTransparent(target));
+        Assert.False(_manager.IsTransparent(a));
+        Assert.False(_manager.IsTransparent(later));
+        Assert.Equal(originalA, ExStyle(a));
+        Assert.Equal(originalLater, ExStyle(later));
+    }
+
+    [Fact]
+    public void RestoreAll_RestoresOthers()
+    {
+        var target = NewWindow();
+        var a = NewWindow();
+        var originalA = ExStyle(a);
+        _manager.Begin(target, 50, [a], 30);
+        _manager.RestoreAll();
+        Assert.Equal(originalA, ExStyle(a));
+        Assert.False(_manager.IsTransparent(a));
+    }
+
+    [Fact]
     public void End_PreservesStyleBitsChangedDuringDrag()
     {
         const long WS_EX_TOOLWINDOW = 0x80;
