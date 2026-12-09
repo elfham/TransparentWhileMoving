@@ -9,6 +9,14 @@
   </PropertyGroup>
 
   <PropertyGroup>
+    <!-- リリース時は同じ番号のタグ (v0.1.0 など) を push する。CI で一致を確認している -->
+    <Version>0.1.0</Version>
+    <Product>TransparentWhileMoving</Product>
+    <Authors>elfham</Authors>
+    <Copyright>Copyright (c) 2026 elfham</Copyright>
+  </PropertyGroup>
+
+  <PropertyGroup>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <!-- モニターごとの DPI に追従し、DPI の違う 2 枚目のモニターでもぼやけないようにする -->
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>

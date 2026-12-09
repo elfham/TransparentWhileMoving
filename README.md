@@ -13,8 +13,10 @@
 
 ## インストール
 
-1. [Releases](../../releases) から `TransparentWhileMoving.exe` をダウンロードし、好きなフォルダーに置きます。.NET ランタイムは同梱されているので、別途インストールする必要はありません。
+1. [Releases](../../releases) から `TransparentWhileMoving-v<バージョン>-win-x64.zip` をダウンロードし、好きなフォルダーに展開します。.NET ランタイムは exe に同梱されているので、別途インストールする必要はありません。
 2. `TransparentWhileMoving.exe` を実行すると、タスクトレイにアイコンが表示されます。
+
+更新するときは、終了してから exe を新しいものに置き換えます。設定はそのまま引き継がれます。
 
 > [!NOTE]
 > exe はコード署名していないため、初回起動時に Windows SmartScreen の警告が出ることがあります。「詳細情報」→「実行」で起動できます。
@@ -73,3 +75,5 @@ dotnet publish src/TransparentWhileMoving -p:PublishProfile=win-x64-single
 ## ライセンス
 
 [MIT License](LICENSE)
+
+配布している exe には .NET ランタイム (MIT License) が含まれています。そのライセンスと第三者の著作権表示は、zip 内の `dotnet-LICENSE.txt` と `dotnet-THIRD-PARTY-NOTICES.txt` にあります。

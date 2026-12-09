@@ -42,6 +42,26 @@ dotnet test
 pwsh tools/generate-icon.ps1 -PreviewPath preview.png
 ```
 
+## リリース
+
+1. `src/TransparentWhileMoving/TransparentWhileMoving.csproj` の `<Version>` を上げてコミットし、push する
+2. 同じ番号のタグを付けて push する
+
+   ```powershell
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+
+3. GitHub Actions がテストの後に exe をビルドし、zip にまとめて Releases に公開する。zip には exe、`LICENSE`、`README.md`、同梱する .NET ランタイムのライセンス表記が入る。リリースノートは前のタグからの PR やコミットから自動で作られる
+
+タグと `<Version>` が一致しないと、リリースは作られずに失敗する。
+
+バージョンは [SemVer](https://semver.org/lang/ja/) に従う。1.0.0 までは、機能の追加や仕様の変更でマイナー (0.x.0)、修正でパッチ (0.0.x) を上げる。
+
+## CI
+
+`.github/workflows/ci.yml` で、main への push と PR のたびにビルドとテストを実行する。タグの push ではリリースも作る。
+
 ## コミット
 
 メッセージは [Conventional Commits](https://www.conventionalcommits.org/) の形式 (`feat:`, `fix:`, `test:`, `build:`, `docs:` など) で書く。
