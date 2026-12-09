@@ -1,4 +1,4 @@
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 /// <summary>不透明度の設定画面。スライダー操作中は画面自身がその不透明度になりプレビューできる。</summary>
 public sealed class SettingsForm : Form
@@ -22,7 +22,7 @@ public sealed class SettingsForm : Form
     {
         _current = current.Normalize();
 
-        Text = "TransparentMoving の設定";
+        Text = "TransparentWhileMoving の設定";
         Icon = AppIcon.Load(SystemInformation.SmallIconSize);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;

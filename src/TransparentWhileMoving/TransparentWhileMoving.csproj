@@ -15,11 +15,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="app.ico" LogicalName="TransparentMoving.app.ico" />
+    <EmbeddedResource Include="app.ico" LogicalName="TransparentWhileMoving.app.ico" />
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="TransparentMoving.Tests" />
+    <InternalsVisibleTo Include="TransparentWhileMoving.Tests" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 /// <summary>
 /// 想定外の例外で落ちるとき、透過中のウィンドウを半透明のまま残さないようにする。

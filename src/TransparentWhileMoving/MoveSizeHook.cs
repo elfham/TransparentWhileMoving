@@ -1,6 +1,6 @@
-using static TransparentMoving.NativeMethods;
+using static TransparentWhileMoving.NativeMethods;
 
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 /// <summary>
 /// 全ウィンドウの移動・リサイズの開始/終了を通知する。

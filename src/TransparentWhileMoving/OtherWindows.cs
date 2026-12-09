@@ -1,6 +1,6 @@
-using static TransparentMoving.NativeMethods;
+using static TransparentWhileMoving.NativeMethods;
 
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 /// <summary>移動・リサイズ中に一緒に透過する「対象以外のウィンドウ」を探す。</summary>
 public static class OtherWindows

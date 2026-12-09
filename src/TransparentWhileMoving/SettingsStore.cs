@@ -1,13 +1,13 @@
 using System.Text.Json;
 
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 /// <summary>設定を JSON ファイルに保存・読込する。読込に失敗したら既定値を返す。</summary>
 public sealed class SettingsStore(string filePath)
 {
     public static string DefaultPath { get; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "TransparentMoving", "settings.json");
+        "TransparentWhileMoving", "settings.json");
 
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 

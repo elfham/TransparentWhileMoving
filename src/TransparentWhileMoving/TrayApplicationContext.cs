@@ -1,4 +1,4 @@
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 /// <summary>トレイ常駐の本体。フックの通知を受けて透過を切り替え、メニューから設定を変える。</summary>
 public sealed class TrayApplicationContext : ApplicationContext
@@ -30,7 +30,7 @@ public sealed class TrayApplicationContext : ApplicationContext
         _icon = new NotifyIcon
         {
             Icon = AppIcon.Load(SystemInformation.SmallIconSize),
-            Text = "TransparentMoving",
+            Text = "TransparentWhileMoving",
             ContextMenuStrip = menu,
             Visible = true,
         };
@@ -106,7 +106,7 @@ public sealed class TrayApplicationContext : ApplicationContext
     }
 
     private static void ShowError(string message, Exception ex) =>
-        MessageBox.Show($"{message}\n\n{ex.Message}", "TransparentMoving", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        MessageBox.Show($"{message}\n\n{ex.Message}", "TransparentWhileMoving", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
     /// <summary>透過中のウィンドウをすべて元に戻す (異常終了時の後始末用)。</summary>
     public void RestoreWindows() => _transparency.RestoreAll();

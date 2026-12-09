@@ -1,11 +1,11 @@
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 static class Program
 {
     [STAThread]
     static void Main()
     {
-        using var mutex = new Mutex(initiallyOwned: true, @"Local\TransparentMoving.SingleInstance", out var createdNew);
+        using var mutex = new Mutex(initiallyOwned: true, @"Local\TransparentWhileMoving.SingleInstance", out var createdNew);
         if (!createdNew) return; // 既に起動している
 
         try
@@ -31,6 +31,6 @@ static class Program
 
     private static void ShowCrash(Exception ex) =>
         MessageBox.Show(
-            $"予期しないエラーが発生したため、TransparentMoving を終了します。\n透過中のウィンドウは元に戻しました。\n\n{ex.Message}",
-            "TransparentMoving", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            $"予期しないエラーが発生したため、TransparentWhileMoving を終了します。\n透過中のウィンドウは元に戻しました。\n\n{ex.Message}",
+            "TransparentWhileMoving", MessageBoxButtons.OK, MessageBoxIcon.Error);
 }

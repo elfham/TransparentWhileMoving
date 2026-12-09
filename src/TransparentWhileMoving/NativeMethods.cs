@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 internal static class NativeMethods
 {

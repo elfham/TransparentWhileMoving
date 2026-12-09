@@ -1,6 +1,6 @@
-using static TransparentMoving.NativeMethods;
+using static TransparentWhileMoving.NativeMethods;
 
-namespace TransparentMoving.Tests;
+namespace TransparentWhileMoving.Tests;
 
 /// <summary>応答しないアプリのウィンドウを相手にしても、このアプリが固まらないこと。</summary>
 public sealed class UnresponsiveWindowTests : IDisposable

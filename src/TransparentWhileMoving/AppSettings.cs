@@ -1,4 +1,4 @@
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 /// <summary>
 /// アプリの設定。不透明度はパーセント (MinOpacity〜MaxOpacity)。

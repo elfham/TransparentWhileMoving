@@ -1,12 +1,12 @@
 using Microsoft.Win32;
 
-namespace TransparentMoving.Tests;
+namespace TransparentWhileMoving.Tests;
 
 public sealed class StartupRegistrationTests : IDisposable
 {
-    private const string RootKey = @"Software\TransparentMovingTests";
+    private const string RootKey = @"Software\TransparentWhileMovingTests";
     private readonly string _runKey = $@"{RootKey}\{Guid.NewGuid():N}\Run";
-    private const string ValueName = "TransparentMoving";
+    private const string ValueName = "TransparentWhileMoving";
 
     public void Dispose() => Registry.CurrentUser.DeleteSubKeyTree(RootKey, throwOnMissingSubKey: false);
 

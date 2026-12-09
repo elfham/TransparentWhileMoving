@@ -1,6 +1,6 @@
-using static TransparentMoving.NativeMethods;
+using static TransparentWhileMoving.NativeMethods;
 
-namespace TransparentMoving.Tests;
+namespace TransparentWhileMoving.Tests;
 
 public sealed class MoveSizeHookTests
 {

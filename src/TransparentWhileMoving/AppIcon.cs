@@ -1,9 +1,9 @@
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 /// <summary>埋め込みリソースの app.ico から、指定サイズのアイコンを読み込む。</summary>
 public static class AppIcon
 {
-    private const string ResourceName = "TransparentMoving.app.ico";
+    private const string ResourceName = "TransparentWhileMoving.app.ico";
 
     public static Icon Load(Size size)
     {

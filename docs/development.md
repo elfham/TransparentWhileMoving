@@ -3,10 +3,10 @@
 ## 構成
 
 ```
-src/TransparentMoving/         アプリ本体
-tests/TransparentMoving.Tests/ テスト (xUnit)
-tools/generate-icon.ps1        アプリアイコン (app.ico) の生成スクリプト
-docs/                          設計・開発のドキュメント
+src/TransparentWhileMoving/         アプリ本体
+tests/TransparentWhileMoving.Tests/ テスト (xUnit)
+tools/generate-icon.ps1             アプリアイコン (app.ico) の生成スクリプト
+docs/                               設計・開発のドキュメント
 ```
 
 ## ビルドとテスト
@@ -16,7 +16,7 @@ dotnet build
 dotnet test
 ```
 
-配布用の exe は `dotnet publish src/TransparentMoving -p:PublishProfile=win-x64-single` で `publish/win-x64/` に出力される。
+配布用の exe は `dotnet publish src/TransparentWhileMoving -p:PublishProfile=win-x64-single` で `publish/win-x64/` に出力される。
 
 ## 守ること
 

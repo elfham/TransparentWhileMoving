@@ -1,4 +1,4 @@
-# TransparentMoving
+# TransparentWhileMoving
 
 ウィンドウをマウスで移動・リサイズしている間だけ半透明にする、Windows のタスクトレイ常駐アプリです。後ろのウィンドウを見ながら位置やサイズを合わせられます。
 
@@ -13,8 +13,8 @@
 
 ## インストール
 
-1. [Releases](../../releases) から `TransparentMoving.exe` をダウンロードし、好きなフォルダーに置きます。.NET ランタイムは同梱されているので、別途インストールする必要はありません。
-2. `TransparentMoving.exe` を実行すると、タスクトレイにアイコンが表示されます。
+1. [Releases](../../releases) から `TransparentWhileMoving.exe` をダウンロードし、好きなフォルダーに置きます。.NET ランタイムは同梱されているので、別途インストールする必要はありません。
+2. `TransparentWhileMoving.exe` を実行すると、タスクトレイにアイコンが表示されます。
 
 > [!NOTE]
 > exe はコード署名していないため、初回起動時に Windows SmartScreen の警告が出ることがあります。「詳細情報」→「実行」で起動できます。
@@ -45,10 +45,10 @@
 ## アンインストール
 
 1. トレイメニューで「Windows 起動時に開始」をオフにしてから「終了」します。
-2. `TransparentMoving.exe` を削除します。
-3. 設定ファイルのフォルダー `%APPDATA%\TransparentMoving` を削除します。
+2. `TransparentWhileMoving.exe` を削除します。
+3. 設定ファイルのフォルダー `%APPDATA%\TransparentWhileMoving` を削除します。
 
-「Windows 起動時に開始」をオフにせずに exe を削除した場合は、レジストリの `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` にある値 `TransparentMoving` を削除してください (「設定」→「アプリ」→「スタートアップ」からも無効にできます)。
+「Windows 起動時に開始」をオフにせずに exe を削除した場合は、レジストリの `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` にある値 `TransparentWhileMoving` を削除してください (「設定」→「アプリ」→「スタートアップ」からも無効にできます)。
 
 ## ビルド
 
@@ -60,8 +60,8 @@ dotnet build
 dotnet test
 
 # 配布用の単一 exe (.NET ランタイム同梱) を作る
-dotnet publish src/TransparentMoving -p:PublishProfile=win-x64-single
-# → publish/win-x64/TransparentMoving.exe
+dotnet publish src/TransparentWhileMoving -p:PublishProfile=win-x64-single
+# → publish/win-x64/TransparentWhileMoving.exe
 ```
 
 ## ドキュメント

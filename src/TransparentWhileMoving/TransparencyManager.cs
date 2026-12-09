@@ -1,6 +1,6 @@
-using static TransparentMoving.NativeMethods;
+using static TransparentWhileMoving.NativeMethods;
 
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 /// <summary>
 /// ウィンドウを一時的に半透明にし、元の状態を覚えておいて戻す。

@@ -1,8 +1,8 @@
-namespace TransparentMoving.Tests;
+namespace TransparentWhileMoving.Tests;
 
 public sealed class SettingsStoreTests : IDisposable
 {
-    private readonly string _dir = Path.Combine(Path.GetTempPath(), "TransparentMovingTests", Guid.NewGuid().ToString("N"));
+    private readonly string _dir = Path.Combine(Path.GetTempPath(), "TransparentWhileMovingTests", Guid.NewGuid().ToString("N"));
 
     public SettingsStoreTests() => Directory.CreateDirectory(_dir);
 

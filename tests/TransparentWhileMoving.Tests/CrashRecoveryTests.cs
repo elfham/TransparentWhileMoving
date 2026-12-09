@@ -1,4 +1,4 @@
-namespace TransparentMoving.Tests;
+namespace TransparentWhileMoving.Tests;
 
 public sealed class CrashRecoveryTests
 {

@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
-using static TransparentMoving.NativeMethods;
+using static TransparentWhileMoving.NativeMethods;
 
-namespace TransparentMoving.Tests;
+namespace TransparentWhileMoving.Tests;
 
 public sealed class TransparencyManagerTests : IDisposable
 {

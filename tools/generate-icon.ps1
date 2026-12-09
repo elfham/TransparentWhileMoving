@@ -1,8 +1,8 @@
-# アプリアイコン (src/TransparentMoving/app.ico) を生成する。
+# アプリアイコン (src/TransparentWhileMoving/app.ico) を生成する。
 # デザイン: 2 枚のウィンドウが重なり、手前の 1 枚が半透明で後ろが透けて見える。
 # 使い方: pwsh tools/generate-icon.ps1 [-PreviewPath preview.png]
 param(
-    [string]$OutPath = (Join-Path $PSScriptRoot '..\src\TransparentMoving\app.ico'),
+    [string]$OutPath = (Join-Path $PSScriptRoot '..\src\TransparentWhileMoving\app.ico'),
     [string]$PreviewPath
 )
 

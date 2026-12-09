@@ -54,13 +54,13 @@
 
 ### 設定
 
-- 保存先: `%APPDATA%\TransparentMoving\settings.json`
+- 保存先: `%APPDATA%\TransparentWhileMoving\settings.json`
 - 不透明度は 20〜90% (既定 50%)。範囲外の値は範囲内に丸める
 - ファイルが壊れている・空のときは、例外にせず既定値で起動する
 
 ### Windows 起動時の自動開始
 
-- `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` に、値名 `TransparentMoving` で exe のパスを登録する
+- `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` に、値名 `TransparentWhileMoving` で exe のパスを登録する
 - 起動時に登録済みなら、値を現在の exe のパスに更新する (exe を移動した場合の対策)
 
 ### UI

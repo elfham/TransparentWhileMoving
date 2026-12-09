@@ -1,12 +1,12 @@
 using Microsoft.Win32;
 
-namespace TransparentMoving;
+namespace TransparentWhileMoving;
 
 /// <summary>HKCU の Run キーへの登録で「Windows 起動時に開始」を切り替える。</summary>
 public sealed class StartupRegistration(string runKeyPath, string valueName, string exePath)
 {
     public const string DefaultRunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    public const string DefaultValueName = "TransparentMoving";
+    public const string DefaultValueName = "TransparentWhileMoving";
 
     public static StartupRegistration CreateDefault() =>
         new(DefaultRunKey, DefaultValueName, Environment.ProcessPath ?? Application.ExecutablePath);
