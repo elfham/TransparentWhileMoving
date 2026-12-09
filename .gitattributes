@@ -1,0 +1,6 @@
+# テキストは リポジトリー内では LF、作業ツリーでは CRLF に揃える (Windows 専用アプリのため)
+* text=auto eol=crlf
+
+# バイナリ
+*.ico binary
+*.png binary

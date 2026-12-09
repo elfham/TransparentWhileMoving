@@ -1,6 +1,26 @@
+# ビルド成果物
 bin/
 obj/
-.vs/
-*.user
-TestResults/
 publish/
+
+# テスト・カバレッジ
+TestResults/
+*.coverage
+coverage*.xml
+
+# エディター・IDE の個人設定
+.vs/
+.vscode/
+.idea/
+*.user
+
+# MSBuild のログ
+*.binlog
+
+# AI エージェントの作業メモ (リポジトリーには含めない)
+.superpowers/
+docs/superpowers/
+
+# OS
+Thumbs.db
+Desktop.ini
