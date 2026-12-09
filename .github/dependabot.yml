@@ -1,0 +1,23 @@
+# 依存の更新を PR で知らせる。PR が増えすぎないよう、月 1 回・種類ごとに 1 つの PR にまとめる
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci
+
+  # アプリ本体は外部パッケージを使っていないので、対象はテスト用のパッケージだけ
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      nuget:
+        patterns: ['*']
+    commit-message:
+      prefix: test

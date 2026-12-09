@@ -62,6 +62,8 @@ pwsh tools/generate-icon.ps1 -PreviewPath preview.png
 
 `.github/workflows/ci.yml` で、main への push と PR のたびにビルドとテストを実行する。タグの push ではリリースも作る。
 
+`.github/dependabot.yml` で、GitHub Actions とテスト用 NuGet パッケージの更新を月 1 回 PR で受け取る。CI が通れば、そのままマージしてよい。
+
 ## コミット
 
 メッセージは [Conventional Commits](https://www.conventionalcommits.org/) の形式 (`feat:`, `fix:`, `test:`, `build:`, `docs:` など) で書く。
