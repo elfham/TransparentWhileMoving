@@ -1,5 +1,6 @@
-# テキストは リポジトリー内では LF、作業ツリーでは CRLF に揃える (Windows 専用アプリのため)
-* text=auto eol=crlf
+# テキストはリポジトリー内では LF に揃える。作業ツリーの改行は各自の core.autocrlf に任せる
+# (eol=crlf を指定すると Dependabot が CRLF のままコミットしてくるため指定しない)
+* text=auto
 
 # バイナリ
 *.ico binary

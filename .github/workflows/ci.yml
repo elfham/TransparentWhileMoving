@@ -12,6 +12,18 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+
+      # リポジトリー内は LF に揃える。CRLF のままコミットされたファイルがあれば失敗させる
+      - name: Check line endings
+        shell: pwsh
+        run: |
+          $crlf = git ls-files --eol | Where-Object { $_ -match '^i/(crlf|mixed)' }
+          if ($crlf) {
+            $crlf
+            Write-Error "CRLF の改行を含むファイルがコミットされています"
+            exit 1
+          }
+
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
